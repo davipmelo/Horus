@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Horus",
+  "version": "1.0",
+  "description": "Clique com o botão direito em imagens e vídeos do Instagram para salvar, abrir em nova guia ou copiar.",
+  "permissions": ["downloads", "clipboardWrite"],
+  "host_permissions": [
+    "https://*.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["collect.js", "page.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["collect.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
